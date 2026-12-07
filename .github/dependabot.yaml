@@ -19,4 +19,4 @@ updates:
         patterns:
           - "*"
     exclude-paths:
-      - .github/workflows/dagger.yaml
+      - .github/workflows/release.yaml

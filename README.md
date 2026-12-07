@@ -1,6 +1,6 @@
 # dioxus-field
 
-[![ci](https://img.shields.io/github/actions/workflow/status/sagikazarmark/dioxus-field/dagger.yaml?style=flat-square&label=ci)](https://github.com/sagikazarmark/dioxus-field/actions/workflows/dagger.yaml)
+[![ci](https://img.shields.io/github/actions/workflow/status/sagikazarmark/dioxus-field/ci.yaml?style=flat-square&label=ci)](https://github.com/sagikazarmark/dioxus-field/actions/workflows/ci.yaml)
 [![openssf scorecard](https://api.securityscorecards.dev/projects/github.com/sagikazarmark/dioxus-field/badge?style=flat-square&label=openssf%20scorecard)](https://securityscorecards.dev/viewer/?uri=github.com/sagikazarmark/dioxus-field)
 [![crates.io](https://img.shields.io/crates/v/dioxus-field?style=flat-square)](https://crates.io/crates/dioxus-field)
 [![docs.rs](https://img.shields.io/docsrs/dioxus-field?style=flat-square)](https://docs.rs/dioxus-field)
@@ -209,21 +209,22 @@ optional Focus Exit tests against a minimal conforming widget.
 
 ## Development
 
-Run the local Rust checks with:
+The [devenv](https://devenv.sh) shell provides the toolchain: Rust with the `wasm32-unknown-unknown`
+target, `just`, and the cargo tools the checks use. Every CI job runs a `just` recipe in that shell,
+so the same commands work locally:
 
 ```shell
-cargo fmt --all --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked --all-targets
-cargo test --locked --doc
-RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
+just            # list the recipes
+just ci         # run every CI check
+just test       # or any single one: fmt, clippy, test, package, doc, audit, deny
 ```
 
-Run the same repository gate used by CI with:
+### Releasing
 
-```shell
-dagger check
-```
+Releases are cut by running the [Release](.github/workflows/release.yaml) workflow from the Actions
+tab: pick a `patch`, `minor`, or `major` bump, or an exact version. It commits the version bump to
+`main`, publishes the crate to crates.io through trusted publishing, and creates the GitHub Release
+with generated notes.
 
 ## License
 
