@@ -1,3 +1,5 @@
+//! Exercise the field contract through a widget that reports edits, commits, and focus changes.
+
 use std::{cell::RefCell, rc::Rc};
 
 use dioxus::prelude::{Props, dioxus_elements, rsx};

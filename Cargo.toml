@@ -20,6 +20,7 @@ tracing = { version = "0.1", default-features = false, features = ["std"] }
 dioxus-ssr = "0.7.10"
 
 [lints.rust]
+missing_docs = "warn"
 unsafe_code = "forbid"
 
 [lints.clippy]
@@ -28,10 +29,10 @@ pedantic = { level = "warn", priority = -1 }
 # Whether ignoring a returned handle is meaningful depends on the surrounding Dioxus scope.
 must_use_candidate = "allow"
 
+[lints.rustdoc]
+broken_intra_doc_links = "deny"
+
 [package.metadata.release]
-# The Release workflow commits the version bump, without a signing key.
-# sign-commit = true
-sign-tag = true
 allow-branch = ["main"]
 pre-release-commit-message = "chore: release v{{version}}"
 tag-message = "Release {{version}}"

@@ -1,3 +1,5 @@
+//! Use the binding probes to check that a user edit commits before submission.
+
 use std::{cell::RefCell, rc::Rc};
 
 use dioxus::prelude::{dioxus_elements, rsx};

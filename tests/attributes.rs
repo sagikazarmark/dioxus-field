@@ -1,3 +1,5 @@
+//! Check how controls and field parts merge attributes and remove stale flags on rerender.
+
 use std::{cell::RefCell, rc::Rc};
 
 use dioxus::prelude::*;

@@ -1,3 +1,5 @@
+//! Check binding identity, resolution order, and how writes, commits, and focus exits propagate.
+
 use std::{cell::RefCell, rc::Rc};
 
 use dioxus_core::{Callback, ScopeId, VNode, VirtualDom};

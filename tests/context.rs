@@ -1,3 +1,5 @@
+//! Check how binding types and context equality affect field resolution and rerenders.
+
 use std::{
     cell::{Cell, RefCell},
     rc::Rc,

@@ -1,3 +1,5 @@
+//! Check how field parts register accessible names, descriptions, errors, and focus handlers.
+
 use std::{
     cell::{Cell, RefCell},
     rc::Rc,

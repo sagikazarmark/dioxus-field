@@ -1,3 +1,5 @@
+//! Render a required name field with its label, description, and validation error on the server.
+
 use std::rc::Rc;
 
 use dioxus::prelude::*;
