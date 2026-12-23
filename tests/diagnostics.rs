@@ -1,3 +1,5 @@
+//! Verify panic messages and tracing events for missing or mismatched context bindings.
+
 use std::{
     cell::RefCell,
     rc::Rc,

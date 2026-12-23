@@ -1,3 +1,5 @@
+//! Check how field metadata determines control attributes and tracks the current focus handler.
+
 use std::rc::Rc;
 
 use dioxus::prelude::*;
