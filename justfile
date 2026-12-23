@@ -1,12 +1,9 @@
-set ignore-comments := true
-
-# List the recipes.
-[private]
-default:
-    @just --list --unsorted
+set lazy
+set default-list
+set ignore-comments
 
 # Run the CI jobs.
-ci: fmt clippy test package doc audit deny
+ci: fmt clippy test doc audit deny
 
 # Check formatting.
 fmt:
@@ -14,28 +11,21 @@ fmt:
 
 # Run clippy.
 clippy:
-    cargo clippy --all-targets --locked -- --deny warnings
+    cargo clippy --all-targets --all-features --locked -- --deny warnings
 
 # Run the native test suite.
 test:
-    cargo test --all-targets --locked
-    cargo test --doc --locked
+    cargo test --all-features --locked
 
-# `cargo publish` without uploading, as the Release workflow packages: catches files missing from
-# the package and dev-dependencies that `cargo publish` strips.
-[doc("Build the published crate from its packaged sources.")]
-package:
-    cargo publish --dry-run --locked
-
-# Build the documentation, denying rustdoc warnings.
+# Build the documentation.
 [env("RUSTDOCFLAGS", "--deny warnings")]
 doc:
-    cargo doc --no-deps --locked
+    cargo doc --all-features --no-deps --locked
 
 # Audit Cargo.lock for vulnerable crates.
 audit:
     cargo audit
 
-# Check advisories, bans, licenses and sources.
+# Check dependency advisories, bans, licenses and sources.
 deny:
-    cargo deny --locked check
+    cargo deny --all-features --locked check

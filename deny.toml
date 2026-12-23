@@ -1,17 +1,13 @@
-[graph]
-all-features = true
-
 [licenses]
 allow = [
-  "Apache-2.0",
-  "MIT",
-
-  "Unicode-3.0",
-  "BSD-3-Clause",
-  "ISC",
-  "CDLA-Permissive-2.0",
-  "CC0-1.0",
-  "Zlib",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
 ]
 
 [bans]
