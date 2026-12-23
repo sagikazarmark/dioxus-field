@@ -4,7 +4,6 @@
   packages = with pkgs; [
     just
 
-    lld
     cargo-audit
     cargo-deny
     cargo-release
@@ -16,6 +15,8 @@
       enable = true;
       channel = "stable";
       targets = [ "wasm32-unknown-unknown" ];
+
+      lld.enable = true;
     };
   };
 }

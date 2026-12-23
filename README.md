@@ -209,22 +209,17 @@ optional Focus Exit tests against a minimal conforming widget.
 
 ## Development
 
-The [devenv](https://devenv.sh) shell provides the toolchain: Rust with the `wasm32-unknown-unknown`
-target, `just`, and the cargo tools the checks use. Every CI job runs a `just` recipe in that shell,
-so the same commands work locally:
-
-```shell
-just            # list the recipes
-just ci         # run every CI check
-just test       # or any single one: fmt, clippy, test, package, doc, audit, deny
-```
+[CI](.github/workflows/ci.yaml) runs on pull requests and pushes to `main`. Run
+`devenv shell -- just ci` to run the same checks locally. Inside the
+[devenv](https://devenv.sh) shell, run `just` to list the [recipes](justfile)
+or `just test` to run the test suite.
 
 ### Releasing
 
 Releases are cut by running the [Release](.github/workflows/release.yaml) workflow from the Actions
-tab: pick a `patch`, `minor`, or `major` bump, or an exact version. It commits the version bump to
-`main`, publishes the crate to crates.io through trusted publishing, and creates the GitHub Release
-with generated notes.
+tab: pick a `patch`, `minor`, or `major` bump, or an exact version. The workflow verifies the
+package with `cargo publish --dry-run`, commits the version bump to `main`, publishes the crate to
+crates.io through trusted publishing, and creates the GitHub Release with generated notes.
 
 ## License
 
