@@ -23,28 +23,58 @@ switch, or a composite picker. Your widget controls its markup and styling.
 
 ## Quick start
 
-Provide a normal Dioxus signal through a `Field` to a field-shaped widget:
+In a Dioxus 0.7 application, add the dependency for this release line:
+
+```bash
+cargo add dioxus-field@0.9
+```
+
+Give the field a stable ID and share its metadata with the label and input.
+Use this component once on the page:
 
 ```rust
 use dioxus::prelude::*;
-use dioxus_field::Field;
+use dioxus_field::{Binding, Field, FieldContext, FieldMetaValues, Label, use_field_meta_state};
 
-fn app() -> Element {
+#[component]
+fn ProfileName() -> Element {
     let mut name = use_signal(String::new);
+    let binding: Binding<String> = name.into();
+    let meta = use_field_meta_state(FieldMetaValues {
+        id: Some("profile-name".into()),
+        required: true,
+        ..Default::default()
+    });
 
     rsx! {
-        Field { context: name,
+        Field { context: FieldContext::new(binding).with_meta(meta),
+            Label { "Name" }
             input {
                 value: name,
                 oninput: move |event| name.set(event.value()),
+                ..meta.attributes(),
             }
         }
     }
 }
 ```
 
-The [complete field example](examples/field.rs) adds metadata, labels, descriptions, errors, and
-derived accessibility attributes.
+Render `ProfileName {}` in your app. Clicking **Name** focuses the required
+input, and typing updates `name`. The label gets its `for` attribute from
+the same metadata that supplies the input's `id`.
+
+## Examples
+
+Run these from a repository checkout:
+
+| Example | Description | Run |
+|---|---|---|
+| [Complete field](examples/field.rs) | Print rendered HTML with a label, description, error, and ARIA references. | `cargo run --example field` |
+| [Conformance probes](examples/conformance.rs) | Check change origin and commit ordering without a browser. | `cargo run --example conformance` |
+
+## Compatibility
+
+This release targets Dioxus 0.7.10 and later compatible 0.7 releases.
 
 On Dioxus 0.7.10, forward listeners through an explicit `attributes: vec![...]` collection or an
 explicit `Option<EventHandler<_>>` prop. Bare listener props passed through `extends` are not yet a
@@ -120,6 +150,8 @@ A component that renders its own element — an error region that gives each err
 registers it through the same hooks:
 
 ```rust
+use std::rc::Rc;
+
 use dioxus_field::{use_error_id_registration, use_field_meta};
 
 let meta = use_field_meta(None);
@@ -201,8 +233,15 @@ test-only code. This keeps the assertions shared while allowing checkbox, select
 widgets to retain their native interaction semantics.
 
 The `testing` module documentation links to a runnable interaction-probe adapter, and
-`tests/conformance.rs` is the reference implementation exercising all six required tests plus the
+[the conformance suite](tests/conformance.rs) exercises all six required tests plus the
 optional Focus Exit tests against a minimal conforming widget.
+
+## Related projects
+
+| Project | Description |
+|---|---|
+| [dioxus-daisyui-components](https://github.com/sagikazarmark/dioxus-daisyui-components) | See how styled controls accept field bindings and forward control attributes. |
+| [Schemaform](https://github.com/sagikazarmark/schemaform) | The [daisyUI renderer](https://github.com/sagikazarmark/dioxus-daisyui-components/tree/main/src/components/schemaform_daisyui) adapts schema-driven edits to field bindings. |
 
 ## License
 
