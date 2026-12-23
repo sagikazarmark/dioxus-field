@@ -1511,8 +1511,9 @@ pub fn provide_field_context<T: 'static>(binding: Binding<T>) -> FieldContext {
 
 /// Resolves a binding using explicit prop, [`FieldContext`], then uncontrolled-state precedence.
 ///
-/// The internal signal hook is called regardless of which source wins so the resolution order can
-/// change between renders without violating Dioxus's hook ordering rules.
+/// The uncontrolled binding is initialized once per mount, regardless of which source wins.
+/// This keeps its signal and callbacks stable and allows the source to change between renders
+/// without violating Dioxus's hook ordering rules.
 ///
 /// A present Field Context without a value binding is not an error: a metadata-only context is
 /// legitimate producer usage, so resolution falls through to the control's uncontrolled state
@@ -1528,7 +1529,7 @@ pub fn provide_field_context<T: 'static>(binding: Binding<T>) -> FieldContext {
 /// observability API. The panic message appends the same field identity after the unchanged
 /// leading sentence.
 pub fn use_binding<T: 'static>(explicit: Option<Binding<T>>, default: T) -> Binding<T> {
-    let internal = use_signal(|| default);
+    let internal = use_hook(|| Binding::from(default));
 
     if let Some(binding) = explicit {
         return binding;
@@ -1544,7 +1545,7 @@ pub fn use_binding<T: 'static>(explicit: Option<Binding<T>>, default: T) -> Bind
         }
     }
 
-    internal.into()
+    internal
 }
 
 /// Resolves metadata using explicit prop, [`FieldContext`], then standalone-state precedence.

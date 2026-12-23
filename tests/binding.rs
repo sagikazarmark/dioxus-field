@@ -1,6 +1,6 @@
 use std::{cell::RefCell, rc::Rc};
 
-use dioxus_core::{Callback, VNode, VirtualDom};
+use dioxus_core::{Callback, ScopeId, VNode, VirtualDom};
 use dioxus_field::{
     Binding, BindingPropTrio, ChangeOrigin, FieldContext, provide_field_context, use_binding,
 };
@@ -292,6 +292,30 @@ fn binding_resolution_prefers_explicit_then_context_then_internal_state() {
 
     VirtualDom::new(app).rebuild_in_place();
     VirtualDom::new(internal_app).rebuild_in_place();
+}
+
+#[test]
+fn standalone_binding_reuses_handles_across_renders() {
+    #[allow(
+        clippy::needless_pass_by_value,
+        reason = "VirtualDom entrypoints receive their root properties by value"
+    )]
+    fn app(renders: Rc<RefCell<Vec<BindingPropTrio<bool>>>>) -> dioxus_core::Element {
+        let binding = use_binding(None, false);
+        renders.borrow_mut().push(binding.into_trio());
+        VNode::empty()
+    }
+
+    let renders = Rc::new(RefCell::new(Vec::new()));
+    let mut dom = VirtualDom::new_with_props(app, Rc::clone(&renders));
+    dom.rebuild_in_place();
+    dom.mark_dirty(ScopeId::APP);
+    dom.render_immediate_to_vec();
+
+    let renders = renders.borrow();
+    assert_eq!(renders.len(), 2);
+    assert_eq!(renders[0].on_commit, renders[1].on_commit);
+    assert_eq!(renders[0].value, renders[1].value);
 }
 
 #[test]
