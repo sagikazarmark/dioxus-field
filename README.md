@@ -1,30 +1,27 @@
 # dioxus-field
 
-[![ci](https://img.shields.io/github/actions/workflow/status/sagikazarmark/dioxus-field/ci.yaml?style=flat-square&label=ci)](https://github.com/sagikazarmark/dioxus-field/actions/workflows/ci.yaml)
-[![openssf scorecard](https://api.securityscorecards.dev/projects/github.com/sagikazarmark/dioxus-field/badge?style=flat-square&label=openssf%20scorecard)](https://securityscorecards.dev/viewer/?uri=github.com/sagikazarmark/dioxus-field)
+[![CI](https://img.shields.io/github/actions/workflow/status/sagikazarmark/dioxus-field/ci.yaml?style=flat-square&label=CI)](https://github.com/sagikazarmark/dioxus-field/actions/workflows/ci.yaml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/sagikazarmark/dioxus-field/badge?style=flat-square)](https://securityscorecards.dev/viewer/?uri=github.com/sagikazarmark/dioxus-field)
 [![crates.io](https://img.shields.io/crates/v/dioxus-field?style=flat-square)](https://crates.io/crates/dioxus-field)
 [![docs.rs](https://img.shields.io/docsrs/dioxus-field?style=flat-square)](https://docs.rs/dioxus-field)
+[![Rust version](https://img.shields.io/crates/msrv/dioxus-field?style=flat-square)](https://crates.io/crates/dioxus-field)
 
-**A form-library-agnostic field convention for Dioxus widget libraries.**
+**Connect Dioxus widgets to form state without depending on a particular form library.**
 
-`dioxus-field` lets widget libraries accept reactive values, change callbacks, interaction commits,
-and logical focus exits without depending on a form library or prescribing rendered controls.
+Use the same binding and accessibility conventions for a native input, a custom
+switch, or a composite picker. Your widget controls its markup and styling.
+
+[Examples](examples/) · [API reference](https://docs.rs/dioxus-field)
 
 ## Features
 
-- **Two binding levels**: use a dependency-free `value` / `on_change` / `on_commit` prop trio or a
-  reactive `Binding` that preserves each write's origin and independently reports Commit and Focus
-  Exit.
-- **Field metadata**: resolve signal-backed accessibility and interaction state from explicit props,
-  Field Context, or standalone state.
-- **Control attributes**: derive a control's `id`, `name`, state, and ARIA references in one call,
-  spelled the way the rendered element accepts them.
-- **Headless field parts**: render unstyled fields, labels, descriptions, and errors with coordinated
-  ARIA attributes and focus requests.
-- **Conformance testing**: verify widget registries through reusable probes without a browser renderer
-  or form library.
+- 🔌 **Two binding levels** — Use `value`, `on_change`, and `on_commit` props alone or opt into a reactive `Binding`.
+- 🎯 **Interaction tracking** — Distinguish user edits from programmatic writes and report commits separately from focus leaving the widget.
+- 🏷️ **Field metadata** — Resolve state from explicit props, field context, or standalone defaults.
+- ♿ **Accessible controls** — Connect labels, descriptions, and errors to controls with element-specific attributes.
+- 🧪 **Conformance testing** — Check widget behavior without a browser or form library.
 
-## Quick Start
+## Quick start
 
 Provide a normal Dioxus signal through a `Field` to a field-shaped widget:
 
@@ -56,7 +53,7 @@ tracks this in [DioxusLabs/dioxus#4019](https://github.com/DioxusLabs/dioxus/iss
 on `main` by [DioxusLabs/dioxus#5554](https://github.com/DioxusLabs/dioxus/pull/5554) for the 0.8
 release line.
 
-## Control Attributes
+## Control attributes
 
 A field-aware control resolves its metadata once, then asks for the attributes its element should
 carry:
@@ -115,7 +112,7 @@ the matching override on `FieldControlOptions` instead of adding a second entry.
 merging through `merge_attributes` in `dioxus-primitives` do not need this one — that helper also
 sorts, deduplicates, and concatenates `class`.
 
-## Custom Field Parts
+## Custom field parts
 
 `Label`, `FieldDescription`, and `FieldError` register their element ids with the field metadata,
 which is how the control's `aria-labelledby`, `aria-describedby`, and `aria-errormessage` find them.
@@ -135,7 +132,7 @@ descriptions. Each registration lasts as long as the component, and follows the 
 across renders. `aria-errormessage` takes a single id, so register the element that wraps every
 error rather than each error on its own.
 
-## Wrong-Type Binding Diagnostics
+## Wrong-type binding diagnostics
 
 A present Field Context binding of the wrong value type never falls back to standalone state: the
 resolving control panics. Immediately before that panic, this crate emits an ERROR-level `tracing`
@@ -161,7 +158,7 @@ Wrapping the app in an `ErrorBoundary` at least makes the failure visible on nat
 message appends the field id and name (when available) after the unchanged leading sentence, so
 existing `should_panic` matchers on the leading sentence keep working.
 
-## Conformance Testing
+## Conformance testing
 
 Widget registries can use the public `dioxus_field::testing` module from ordinary integration tests;
 no browser renderer or form library is required. The convention has two conformance levels, and a
@@ -206,20 +203,6 @@ widgets to retain their native interaction semantics.
 The `testing` module documentation links to a runnable interaction-probe adapter, and
 `tests/conformance.rs` is the reference implementation exercising all six required tests plus the
 optional Focus Exit tests against a minimal conforming widget.
-
-## Development
-
-[CI](.github/workflows/ci.yaml) runs on pull requests and pushes to `main`. Run
-`devenv shell -- just ci` to run the same checks locally. Inside the
-[devenv](https://devenv.sh) shell, run `just` to list the [recipes](justfile)
-or `just test` to run the test suite.
-
-### Releasing
-
-Releases are cut by running the [Release](.github/workflows/release.yaml) workflow from the Actions
-tab: pick a `patch`, `minor`, or `major` bump, or an exact version. The workflow verifies the
-package with `cargo publish --dry-run`, commits the version bump to `main`, publishes the crate to
-crates.io through trusted publishing, and creates the GitHub Release with generated notes.
 
 ## License
 
