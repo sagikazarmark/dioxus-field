@@ -23,10 +23,10 @@ switch, or a composite picker. Your widget controls its markup and styling.
 
 ## Quick start
 
-In a Dioxus 0.7 application, add the dependency for this release line:
+In your Dioxus application, add `dioxus-field`:
 
 ```bash
-cargo add dioxus-field@0.10
+cargo add dioxus-field
 ```
 
 Give the field a stable ID and share its metadata with the label and input.
