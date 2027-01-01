@@ -1,8 +1,11 @@
 { pkgs, ... }:
 
 {
+  cachix.pull = [ "sagikazarmark-ci" ];
+
   packages = with pkgs; [
     just
+    actionlint
 
     cargo-audit
     cargo-deny
